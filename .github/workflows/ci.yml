@@ -13,8 +13,14 @@ jobs:
     steps:
       - name: Run tests
         run: echo "All tests passed!"
-  deploy:
+  package:
     needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Package application
+        run: echo "Packaging artifacts..."
+  deploy:
+    needs: package
     runs-on: ubuntu-latest
     steps:
       - name: Deploy step
